@@ -206,6 +206,11 @@
         justify-content: space-between;
         font-size: 25px;
       }
+      .slide footer a {
+        color: var(--ink);
+        text-decoration-color: var(--accent);
+        text-underline-offset: 5px;
+      }
       .body {
         display: grid;
         grid-template-columns: 1110px 530px;
@@ -975,6 +980,17 @@
         font-size: 53px;
         line-height: 1.6;
       }
+      .closing h3 .outline-link {
+        display: inline-flex;
+        margin-left: 14px;
+        color: var(--accent);
+        vertical-align: middle;
+      }
+      .closing h3 .outline-link .icon {
+        width: 42px;
+        height: 34px;
+        transform: rotate(-8deg);
+      }
       .closing .stamp {
         font-size: 35px;
         white-space: nowrap;
@@ -1296,6 +1312,9 @@
         </symbol>
         <symbol id="wallet" viewBox="0 0 24 24">
           <path d="M20 8V5a2 2 0 0 0-2-2H6a3 3 0 0 0 0 6h14v12H6a3 3 0 0 1-3-3V6M20 12h-4v5h4" />
+        </symbol>
+        <symbol id="outline-sparkle" viewBox="0 0 30 24">
+          <path d="M18 2H10a2 2 0 0 0-2 2L5 18a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2l3-12zM18 2l-1 6h6M9 13h4M8 17h4M24 11l1.2 3.2 3.3 1.3-3.3 1.2L24 20l-1.2-3.3-3.3-1.2 3.3-1.3zM25 4v3M23.5 5.5h3" />
         </symbol>
       </defs>
     </svg>
@@ -1698,14 +1717,25 @@
           </div>
           <div class="closing">
             <div>
-              <h3 data-edit="closing-title">往前走，要把生活帶上，科技也不能落後</h3>
+              <h3 data-edit="closing-title">
+                往前走，要把生活帶上，科技也不能落後<a
+                  class="outline-link"
+                  href="https://github.com/DreamWayGH/Annual-Review/blob/main/2026/outline.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="年度簡報大綱"
+                  aria-label="年度簡報大綱"
+                  ><svg class="icon" aria-hidden="true"><use href="#outline-sparkle" /></svg
+                ></a>
+              </h3>
             </div>
             <span class="stamp"
               ><s>Work-Life Balance</s><strong>Less Work.<br />More Life.</strong></span
             >
           </div>
           <footer>
-            <span data-edit="last-line">謝謝大家。希望下次報告的時候，我已經下班了</span><span>07 / 07</span>
+            <span data-edit="last-line">謝謝大家。希望下次報告的時候，我已經下班了</span>
+            <span>07 / 07</span>
           </footer>
           <aside class="notes-source">
             【年度回顧與結尾｜約 90 秒】
@@ -1716,6 +1746,7 @@
             （停一拍，語氣放緩）
             還沒完成的課題，是工作和生活的平衡。所以這裡寫的不是再多扛一點，而是 Less Work. More Life. 少一點被工作佔滿，多一點留給自己的生活。
             往前走，要把生活帶上，科技也不能落後。對我來說，就是繼續學習、保持對新工具的好奇，但也別只顧著更新技能，忘了安排生活。
+            這次準備簡報時，我也透過和 AI 討論來整理內容、發想呈現方式；AI 幫忙梳理想法，最後的取捨和故事還是由我自己決定。
             接下來，工作上把職責和方向釐清；生活裡保留學習、相處和旅行的時間；財務上，就繼續一步一步追蹤。
             回頭看，今年有把工作扛住、把感情顧好，也持續學習，開始替未來做打算。明年不一定要做更多，但希望留給自己的時間，能比今年多一點。
             （停兩秒，再說最後一句）
