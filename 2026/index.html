@@ -1685,7 +1685,7 @@
             （停一拍）而且配息不等於總報酬，本金也可能減少。能不能半退休，還是得一起看支出、資產和風險。
 
             【選用互動｜另留約 15 秒；點「配息進度」，時間不足可略過】
-            短期先追蹤 10 月的 0056、11 月的 00878、12 月的 00919。這是追蹤安排，實際配息時程和金額以公告為準，再填入實際數字核對進度。
+            短期配息追蹤：10 月 0056 配息 1.72 元，實際利息 10,320 元；11 月 00878 配息 1.25 元，實際利息 12,500 元；12 月 00919 配息 1.25 元，實際利息 12,500 元。
             【關閉視窗，再繼續】
 
             重點不是明天就不工作，而是先顧好現在的生活，再慢慢累積「可以選擇怎麼工作」的餘裕。
@@ -1705,7 +1705,7 @@
               <p>試圖找到工作與生活的平衡</p>
             </article>
             <article class="review-item">
-              <p class="number">700<small> 天</small></p>
+              <p class="number">738<small> 天</small></p>
               <h3 data-edit="review-study">Speak學習，沒中斷</h3>
               <p>除了打卡，也持續為自己做一件事</p>
             </article>
@@ -1827,61 +1827,32 @@
         <thead>
           <tr>
             <th>月份</th>
-            <th>標的</th>
-            <th>實際配息（元）</th>
+            <th>神秘數字</th>
+            <th>配息（元）</th>
+            <th>實際利息（元）</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td>10 月</td>
             <td>0056</td>
-            <td>
-              <input
-                id="dividend-0056"
-                aria-label="0056 實際配息"
-                type="number"
-                min="0"
-                step="0.01"
-                placeholder="待確認"
-              />
-            </td>
+            <td>1.72</td>
+            <td>10,320</td>
           </tr>
           <tr>
             <td>11 月</td>
             <td>00878</td>
-            <td>
-              <input
-                id="dividend-00878"
-                aria-label="00878 實際配息"
-                type="number"
-                min="0"
-                step="0.01"
-                placeholder="待確認"
-              />
-            </td>
+            <td>1.25</td>
+            <td>12,500</td>
           </tr>
           <tr>
             <td>12 月</td>
             <td>00919</td>
-            <td>
-              <input
-                id="dividend-00919"
-                aria-label="00919 實際配息"
-                type="number"
-                min="0"
-                step="0.01"
-                placeholder="待確認"
-              />
-            </td>
+            <td>1.25</td>
+            <td>12,500</td>
           </tr>
         </tbody>
       </table>
-      <button class="dialog-action" id="saveDividends">儲存紀錄</button>
-      <p class="dialog-status" id="dividendStatus" role="status"></p>
-      <p class="disclaimer">
-        月份為預計追蹤安排，實際時程與金額以公告為準。配息不等於總報酬；此表不會自動變更年度目標的 20%
-        進度。紀錄僅儲存於目前瀏覽器，不會上傳。
-      </p>
     </section>
     <div class="notice" id="notice" role="status"></div>
     <script>
@@ -2248,23 +2219,6 @@
         });
       }
       document.fonts.ready.then(drawVisuals);
-      const dividendInputs = [...document.querySelectorAll("#dividendPanel input")];
-      try {
-        const records = JSON.parse(localStorage.getItem("willie-dividends-2025") || "{}");
-        dividendInputs.forEach((input) => {
-          if (typeof records[input.id] === "string") input.value = records[input.id];
-        });
-      } catch {}
-      document.getElementById("saveDividends").onclick = () => {
-        if (dividendInputs.some((input) => !input.reportValidity())) return;
-        const records = Object.fromEntries(dividendInputs.map((input) => [input.id, input.value]));
-        try {
-          localStorage.setItem("willie-dividends-2025", JSON.stringify(records));
-          document.getElementById("dividendStatus").textContent = "已儲存於此瀏覽器。";
-        } catch {
-          document.getElementById("dividendStatus").textContent = "此瀏覽器不允許本機儲存，紀錄尚未保存。";
-        }
-      };
     </script>
   </body>
 </html>
